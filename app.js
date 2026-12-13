@@ -9,17 +9,63 @@ var bbiTL = new TimelineMax(),
     left_tree = document.getElementById("left_tree"),
     right_tree = document.getElementById("right_tree");
 
-document.addEventListener("DOMContentLoaded", function () {
-    // Truy cập thẻ audio
+(function setupAudio() {
     var audio = document.getElementById("noelAudio");
+    var musicToggle = document.getElementById("musicToggle");
+    var musicIcon = musicToggle ? musicToggle.querySelector("i") : null;
+    var userMuted = false;
 
-    // Bắt đầu chơi nhạc khi trang web tải xong
-    audio.play();
-});
-document.addEventListener("click", function () {
-    var audio = document.getElementById("noelAudio");
-    audio.play();
-});
+    function updateMusicUI() {
+        if (!musicToggle || !musicIcon || !audio) return;
+        var playing = !audio.paused;
+        musicToggle.classList.toggle("is-playing", playing);
+        musicIcon.className = playing ? "fa-solid fa-volume-high" : "fa-solid fa-volume-xmark";
+    }
+
+    function tryPlayAudio() {
+        if (!audio || userMuted || !audio.paused) return;
+        var playPromise = audio.play();
+        if (playPromise && typeof playPromise.then === "function") {
+            playPromise.then(updateMusicUI).catch(function () {
+                updateMusicUI();
+            });
+        } else {
+            updateMusicUI();
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", tryPlayAudio);
+
+    ["click", "touchstart", "keydown"].forEach(function (evt) {
+        document.addEventListener(
+            evt,
+            function (e) {
+                if (musicToggle && musicToggle.contains(e.target)) return;
+                tryPlayAudio();
+            },
+            { passive: true }
+        );
+    });
+
+    if (musicToggle && audio) {
+        musicToggle.addEventListener("click", function (e) {
+            e.stopPropagation();
+            if (audio.paused) {
+                userMuted = false;
+                tryPlayAudio();
+            } else {
+                userMuted = true;
+                audio.pause();
+                updateMusicUI();
+            }
+        });
+    }
+
+    if (audio) {
+        audio.addEventListener("play", updateMusicUI);
+        audio.addEventListener("pause", updateMusicUI);
+    }
+})();
 
 // animations
 

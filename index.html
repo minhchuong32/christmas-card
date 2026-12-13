@@ -34,9 +34,12 @@
     </head>
     <body>
         <!-- Thẻ audio ẩn -->
-        <audio id="noelAudio" loop controls autoplay>
-            <source src="noel.mp3" type="audio/mp3" />
+        <audio id="noelAudio" loop preload="auto">
+            <source src="./noel.mp3" type="audio/mpeg" />
         </audio>
+        <button type="button" id="musicToggle" class="music-toggle" aria-label="Bật hoặc tắt nhạc" title="Bật/tắt nhạc">
+            <i class="fa-solid fa-volume-xmark"></i>
+        </button>
 
         <div class="wrapper">
             <canvas id="snow" class="snow"></canvas>
