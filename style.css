@@ -352,16 +352,29 @@
 .cart-page-bottom p{
     font-size: 19px;
     font-family: 'Dancing Script', cursive;
+    padding: 0 14px;
+    line-height: 1.5;
 }
 
 .merry-christmas {
   transform: rotate(-20deg);
+  margin: -38px 0 -28px 0;
 }
 
 .merry-christmas svg {
-  width: 350px;
+  width: 200px;
   height: auto;
+}
 
+.card-photo {
+  height: 315px;
+  width: auto;
+  max-width: calc(100% - 40px);
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  display: block;
 }
 
 .click-icon {
@@ -425,4 +438,128 @@ p {
 .cart-page-bottom a {
   color:#d35448;
   font-size: 30px;
+}
+
+/* Password Modal */
+.password-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.password-modal.is-visible {
+  display: flex;
+}
+
+.password-box {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  background: #fff9f5;
+  border: 4px solid #c72320;
+  border-radius: 18px;
+  padding: 28px 24px 24px;
+  text-align: center;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+  animation: modalPop 0.25s ease-out;
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.password-close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 26px;
+  line-height: 1;
+  color: #c72320;
+  cursor: pointer;
+}
+
+.password-box h3 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 30px;
+  color: #c72320;
+  margin-bottom: 6px;
+}
+
+.password-hint {
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 16px;
+  padding-left: 0;
+}
+
+.password-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 14px;
+  font-size: 15px;
+  border: 2px solid #e0c5c0;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s;
+  text-align: center;
+}
+
+.password-input:focus {
+  border-color: #c72320;
+}
+
+.password-error {
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  color: #c72320;
+  min-height: 18px;
+  margin: 8px 0 12px;
+  padding-left: 0;
+}
+
+.password-submit {
+  width: 100%;
+  padding: 11px 16px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #fff;
+  background: linear-gradient(180deg, #e8453c 0%, #c72320 100%);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(199, 35, 32, 0.35);
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+.password-submit:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+}
+
+.password-submit:active {
+  transform: translateY(0);
+}
+
+.password-box.shake {
+  animation: modalShake 0.35s ease-in-out;
+}
+
+@keyframes modalShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
 }

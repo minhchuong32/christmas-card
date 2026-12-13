@@ -2537,9 +2537,7 @@
                                     />
                                 </svg>
                             </span>
-                            <video width="300" height="180" loop controls autoplay muted playsinline>
-                                <source src="./chuongday (@cit0235).mp4" type="video/mp4">
-                            </video>
+                            <img id="cardPhoto" class="card-photo" src="./HIEN.png" alt="Christmas photo" />
                         </div>
                     </div>
                     <div class="card-page cart-page-bottom">
@@ -2548,6 +2546,22 @@
                     </div>
                 </div>
                 <div class="bgCard"></div>
+                <div class="password-modal" id="passwordModal">
+                    <div class="password-box">
+                        <button type="button" class="password-close" id="passwordClose" aria-label="Đóng">&times;</button>
+                        <h3>🎄 Nhập mật khẩu 🎄</h3>
+                        <p class="password-hint">Nhập mật khẩu để mở thiệp Giáng Sinh</p>
+                        <input
+                            type="password"
+                            id="passwordInput"
+                            class="password-input"
+                            placeholder="Nhập mật khẩu..."
+                            autocomplete="off"
+                        />
+                        <p class="password-error" id="passwordError"></p>
+                        <button type="button" id="passwordSubmit" class="password-submit">Mở thiệp</button>
+                    </div>
+                </div>
             </div>
         </div>
     </body>

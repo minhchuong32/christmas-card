@@ -495,13 +495,28 @@ $(document).ready(function () {
         cartPageBottomP = document.querySelector(".cart-page-bottom p"),
         cartPageBottomH4 = document.querySelector(".cart-page-bottom h4");
 
-    let textTitle = "Gửi IT3❤️! ";
-    let charArrTitle = textTitle.split("");
-    let text =  "Chúc tập thể lớp IT3 một mùa Giáng Sinh thật an lành và tràn đầy niềm vui! Mong rằng mọi người sẽ đạt được nhiều thành công trong học tập và cùng nhau xây dựng những kỷ niệm đẹp. Chúc tất cả luôn khỏe mạnh, hạnh phúc, và luôn giữ vững ngọn lửa đam mê công nghệ. Merry Christmas IT3! 🎄✨";
+    // =====================================================
+    // CẤU HÌNH NỘI DUNG RIÊNG CHO TỪNG MẬT KHẨU
+    // Bạn có thể chỉnh sửa tiêu đề (title), lời chúc (content)
+    // và đường dẫn ảnh (photos) cho từng pass tại đây.
+    // =====================================================
+    var cardConfigs = {
+        diemhien: {
+            photos: ["./HIEN.png", "./HIEN.jpg", "./HIEN.jpeg"],
+            title: "Gửi Diễm Hiền ❤️!",
+            content:
+                "Chúc Diễm Hiền một mùa Giáng Sinh thật an lành, ấm áp và tràn đầy niềm vui! Mong rằng mọi điều tốt đẹp nhất sẽ luôn đến với bạn trong mùa lễ hội này và năm mới sắp tới. Merry Christmas! 🎄✨",
+        },
+        thanhsuong: {
+            photos: ["./TSUONG.png", "./TSUONG.jpg", "./TSUONG.jpeg"],
+            title: "Gửi Thanh Sương ❤️!",
+            content:
+                "Chúc Thanh Sương một mùa Giáng Sinh thật ngọt ngào, hạnh phúc và ngập tràn tiếng cười! Hy vọng bạn sẽ có những khoảnh khắc thật đáng nhớ bên người thân yêu và luôn rạng rỡ mỗi ngày. Merry Christmas! 🎄✨",
+        },
+    };
 
-
-    let charArrContent = text.split("");
-    
+    var charArrTitle = [];
+    var charArrContent = [];
     var currentIndexTitle = 0;
     var currentIndexContent = 0;
     var textIntervalTitle;
@@ -516,12 +531,90 @@ $(document).ready(function () {
         currentIndexContent = 0;
     }
 
-    // Hiển thị hiệu ứng fadeIn khi click vào .centerer
-    $(".centerer").on("click", function () {
-        console.log(1)
-        $card.fadeIn();      // Hiển thị thẻ .card
-        $bgCard.fadeIn();    // Hiển thị thẻ .bgCard
-        $icon.fadeIn();      // Hiển thị thẻ .icon
+    var $passwordModal = $("#passwordModal"),
+        $passwordBox = $passwordModal.find(".password-box"),
+        $passwordInput = $("#passwordInput"),
+        $passwordError = $("#passwordError"),
+        $cardPhoto = $("#cardPhoto");
+
+    function setCardPhotoWithFallback(sources) {
+        var idx = 0;
+        $cardPhoto.off("error").on("error", function () {
+            idx++;
+            if (idx < sources.length) {
+                $(this).attr("src", sources[idx]);
+            }
+        });
+        $cardPhoto.attr("src", sources[0]);
+    }
+
+    function applyCardConfig(config) {
+        resetText();
+        $card.removeClass("is-opened");
+        setCardPhotoWithFallback(config.photos);
+        charArrTitle = Array.from(config.title);
+        charArrContent = Array.from(config.content);
+    }
+
+    function openPasswordModal() {
+        $passwordInput.val("");
+        $passwordError.text("");
+        $bgCard.fadeIn(200);
+        $passwordModal.addClass("is-visible");
+        setTimeout(function () {
+            $passwordInput.trigger("focus");
+        }, 50);
+    }
+
+    function closePasswordModal() {
+        $passwordModal.removeClass("is-visible");
+        $bgCard.fadeOut(200);
+        $passwordInput.val("");
+        $passwordError.text("");
+    }
+
+    function submitPassword() {
+        var pass = ($passwordInput.val() || "").trim().toLowerCase();
+        if (cardConfigs[pass]) {
+            applyCardConfig(cardConfigs[pass]);
+            $passwordModal.removeClass("is-visible");
+            $passwordInput.val("");
+            $passwordError.text("");
+            $card.fadeIn();
+            $bgCard.fadeIn();
+            $icon.fadeIn();
+        } else {
+            $passwordError.text("Mật khẩu không đúng, thử lại nhé!");
+            $passwordBox.removeClass("shake");
+            void $passwordBox[0].offsetWidth;
+            $passwordBox.addClass("shake");
+            $passwordInput.trigger("focus").trigger("select");
+        }
+    }
+
+    // Hiển thị ô nhập pass khi click vào .centerer (Click me!)
+    $(".centerer").on("click", function (e) {
+        e.preventDefault();
+        openPasswordModal();
+    });
+
+    $("#passwordSubmit").on("click", submitPassword);
+
+    $passwordInput.on("keydown", function (e) {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            submitPassword();
+        } else if (e.key === "Escape") {
+            closePasswordModal();
+        }
+    });
+
+    $("#passwordClose").on("click", closePasswordModal);
+
+    $passwordModal.on("click", function (e) {
+        if (e.target === this) {
+            closePasswordModal();
+        }
     });
 
     // Sự kiện click vào thẻ .card để chạy hiệu ứng text
