@@ -548,13 +548,13 @@ $(document).ready(function () {
     // =====================================================
     var cardConfigs = {
         diemhien: {
-            photos: ["./HIEN.png", "./HIEN.jpg", "./HIEN.jpeg"],
+            photos: ["./images/HIEN.png", "./images/HIEN.jpg", "./images/HIEN.jpeg"],
             title: "Gửi Diễm Hiền ❤️!",
             content:
                 "Chúc Diễm Hiền một mùa Giáng Sinh thật an lành, ấm áp và tràn đầy niềm vui! Mong rằng mọi điều tốt đẹp nhất sẽ luôn đến với bạn trong mùa lễ hội này và năm mới sắp tới. Merry Christmas! 🎄✨",
         },
         thanhsuong: {
-            photos: ["./TSUONG.png", "./TSUONG.jpg", "./TSUONG.jpeg"],
+            photos: ["./images/TSUONG.jpg", "./images/TSUONG.png", "./images/TSUONG.jpeg"],
             title: "Gửi Thanh Sương ❤️!",
             content:
                 "Chúc Thanh Sương một mùa Giáng Sinh thật ngọt ngào, hạnh phúc và ngập tràn tiếng cười! Hy vọng bạn sẽ có những khoảnh khắc thật đáng nhớ bên người thân yêu và luôn rạng rỡ mỗi ngày. Merry Christmas! 🎄✨",
