@@ -2546,9 +2546,97 @@
                     <div class="card-page cart-page-bottom">
                         <h4></h4>
                         <p></p>
+                        <button type="button" id="cardNextBtn" class="card-next-btn" hidden>
+                            <span>Xem album ảnh</span>
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </button>
                     </div>
                 </div>
                 <div class="bgCard"></div>
+
+                <!-- Photo Memory Board View -->
+                <section
+                    id="memoryBoard"
+                    class="memory-board"
+                    aria-hidden="true"
+                    aria-label="Album ảnh kỷ niệm Giáng sinh"
+                >
+                    <canvas id="memorySnowCanvas" class="memory-snow-canvas" aria-hidden="true"></canvas>
+                    <div class="memory-edge-decor memory-edge-left" aria-hidden="true"></div>
+                    <div class="memory-edge-decor memory-edge-right" aria-hidden="true"></div>
+
+                    <div class="memory-board-inner">
+                        <header class="memory-header">
+                            <button type="button" id="memoryBackBtn" class="memory-back-btn">
+                                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                                <span>Quay lại thiệp</span>
+                            </button>
+                            <div class="memory-title-wrap">
+                                <span class="memory-eyebrow">Merry Christmas</span>
+                                <h2 id="memoryBoardTitle" class="memory-title">Album kỷ niệm</h2>
+                            </div>
+                            <span id="memoryPhotoCount" class="memory-count-badge">0 ảnh</span>
+                        </header>
+
+                        <div id="memoryBoardGrid" class="memory-collage" role="list"></div>
+
+                        <div id="memoryEmptyState" class="memory-empty" hidden>
+                            <p>Chưa có ảnh kỷ niệm nào trong album này 🎄</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Lightbox Modal -->
+                <div
+                    id="memoryLightbox"
+                    class="memory-lightbox"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-hidden="true"
+                    aria-label="Xem ảnh phóng to"
+                >
+                    <button
+                        type="button"
+                        id="lightboxCloseBtn"
+                        class="lightbox-close"
+                        aria-label="Đóng xem ảnh"
+                    >
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
+
+                    <button
+                        type="button"
+                        id="lightboxPrevBtn"
+                        class="lightbox-nav lightbox-prev"
+                        aria-label="Ảnh trước"
+                    >
+                        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                    </button>
+
+                    <figure class="lightbox-stage">
+                        <div class="lightbox-frame">
+                            <img id="lightboxImg" class="lightbox-img" src="" alt="" />
+                            <div id="lightboxError" class="lightbox-error" hidden>
+                                <i class="fa-regular fa-image" aria-hidden="true"></i>
+                                <span>Không thể tải ảnh này</span>
+                            </div>
+                        </div>
+                        <figcaption class="lightbox-meta">
+                            <span id="lightboxCaption" class="lightbox-caption"></span>
+                            <span id="lightboxCounter" class="lightbox-counter"></span>
+                        </figcaption>
+                    </figure>
+
+                    <button
+                        type="button"
+                        id="lightboxNextBtn"
+                        class="lightbox-nav lightbox-next"
+                        aria-label="Ảnh tiếp theo"
+                    >
+                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+
                 <div class="password-modal" id="passwordModal">
                     <div class="password-box">
                         <button type="button" class="password-close" id="passwordClose" aria-label="Đóng">&times;</button>

@@ -36,6 +36,27 @@
   .cart-page-bottom {
     z-index: 1 !important; 
     background-position: -22px 80px !important;
-}
+    padding: 8px 6px 10px;
+    box-sizing: border-box;
+  }
+
+  .cart-page-bottom h4 {
+    margin-top: 6px;
+    margin-bottom: 4px;
+    font-size: 26px;
+  }
+
+  .cart-page-bottom p {
+    font-size: 15px;
+    line-height: 1.38;
+    padding: 0 8px;
+  }
+
+  .card-next-btn {
+    margin-top: 10px;
+    margin-bottom: 4px;
+    padding: 7px 15px;
+    font-size: 13px;
+  }
   
   }

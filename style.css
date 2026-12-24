@@ -341,19 +341,63 @@
   z-index: 1;
   /* border-left: none !important; */
   background-position: -22px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 .cart-page-bottom h4{
-    margin-top: 20px;
-    margin-bottom: 10px;
+    margin-top: 14px;
+    margin-bottom: 8px;
     font-family: 'Dancing Script', cursive;
-    font-size: 35px;
+    font-size: 33px;
     color: #E3442E;
 }
 .cart-page-bottom p{
-    font-size: 19px;
+    font-size: 18px;
     font-family: 'Dancing Script', cursive;
     padding: 0 14px;
-    line-height: 1.5;
+    line-height: 1.45;
+}
+
+.card-next-btn {
+  margin-top: auto;
+  margin-bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 20px;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #d8322c 0%, #9b152d 100%);
+  color: #fffaf5;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(155, 21, 45, 0.35);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+
+.card-next-btn[hidden] {
+  display: none !important;
+}
+
+.card-next-btn:hover,
+.card-next-btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(155, 21, 45, 0.48);
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.card-next-btn i {
+  font-size: 13px;
+  transition: transform 0.22s ease;
+}
+
+.card-next-btn:hover i {
+  transform: translateX(3px);
 }
 
 .merry-christmas {
@@ -605,5 +649,791 @@ p {
   }
   70% {
     box-shadow: 0 0 0 12px rgba(255, 255, 255, 0);
+  }
+}
+
+/* =========================================================
+   PHOTO MEMORY BOARD (ALBUM ẢNH KỶ NIỆM GIÁNG SINH)
+   ========================================================= */
+.memory-board {
+  position: fixed;
+  inset: 0;
+  z-index: 1150;
+  overflow-y: auto;
+  overflow-x: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(18px) scale(0.985);
+  transition: opacity 0.42s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.42s ease;
+  background-color: #8b1232;
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(255, 195, 208, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 82% 78%, rgba(255, 180, 196, 0.12) 0%, transparent 48%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 2px,
+      transparent 2px,
+      transparent 28px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 2px,
+      transparent 2px,
+      transparent 28px
+    ),
+    linear-gradient(165deg, #9d173a 0%, #7d0f2d 52%, #5e0920 100%);
+  -webkit-overflow-scrolling: touch;
+}
+
+.memory-board.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.memory-snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.memory-edge-decor {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 28px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.22;
+  background-image: radial-gradient(circle, rgba(255, 238, 240, 0.9) 2px, transparent 2.5px);
+  background-size: 16px 42px;
+  background-position: center top;
+}
+
+.memory-edge-left {
+  left: 6px;
+  border-right: 1px dashed rgba(255, 235, 238, 0.35);
+}
+
+.memory-edge-right {
+  right: 6px;
+  border-left: 1px dashed rgba(255, 235, 238, 0.35);
+}
+
+.memory-board-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 28px 84px;
+  box-sizing: border-box;
+}
+
+.memory-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 32px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: rgba(65, 6, 22, 0.42);
+  border: 1px solid rgba(255, 230, 235, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.memory-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 240, 242, 0.38);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff9f5;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.memory-back-btn:hover,
+.memory-back-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.24);
+  transform: translateX(-2px);
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.memory-title-wrap {
+  text-align: center;
+  min-width: 0;
+}
+
+.memory-eyebrow {
+  display: block;
+  font-family: 'Dancing Script', cursive;
+  font-size: 18px;
+  color: #ffd9b3;
+  line-height: 1.1;
+}
+
+.memory-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 32px;
+  font-weight: 700;
+  color: #fffaf5;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  margin: 0;
+  line-height: 1.15;
+}
+
+.memory-count-badge {
+  flex-shrink: 0;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(255, 225, 195, 0.18);
+  border: 1px solid rgba(255, 225, 195, 0.35);
+  color: #ffebd6;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Staggered 2-column Collage */
+.memory-collage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 34px;
+  align-items: start;
+}
+
+.memory-col {
+  display: flex;
+  flex-direction: column;
+  gap: 38px;
+}
+
+.memory-col:nth-child(2) {
+  padding-top: 26px;
+}
+
+/* Shared Frame Base (Polaroid + Photostrip) */
+.memory-item-wrap {
+  --tilt: 0deg;
+  --px: 0px;
+  --py: 0px;
+  --enter-delay: 0ms;
+  --float-duration: 6.5s;
+  --float-delay: 0s;
+  position: relative;
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) rotate(var(--tilt));
+  will-change: transform, opacity;
+}
+
+.memory-board.is-active .memory-item-wrap.is-entered {
+  animation: memoryCardIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--enter-delay) forwards;
+}
+
+@keyframes memoryCardIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0) scale(0.95) rotate(var(--tilt));
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(var(--px), var(--py), 0) scale(1) rotate(var(--tilt));
+  }
+}
+
+.memory-item-float {
+  animation: memoryIdleFloat var(--float-duration) ease-in-out var(--float-delay) infinite alternate;
+}
+
+@keyframes memoryIdleFloat {
+  0% {
+    transform: translate3d(0, 0px, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(0, -4px, 0) rotate(0.45deg);
+  }
+}
+
+.memory-frame {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  background: #fdf9f2;
+  border-radius: 4px;
+  box-shadow:
+    0 14px 30px rgba(34, 2, 11, 0.42),
+    0 3px 8px rgba(34, 2, 11, 0.25),
+    inset 0 0 0 1px rgba(186, 152, 128, 0.25);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+}
+
+.memory-item-wrap:hover,
+.memory-item-wrap:focus-within {
+  z-index: 10;
+}
+
+.memory-item-wrap:hover .memory-frame,
+.memory-item-wrap:focus-within .memory-frame {
+  transform: translateY(-8px) scale(1.028) rotate(calc(var(--tilt) * -1));
+  box-shadow:
+    0 24px 44px rgba(24, 1, 8, 0.54),
+    0 6px 16px rgba(255, 224, 190, 0.16),
+    inset 0 0 0 1px rgba(214, 178, 146, 0.45);
+}
+
+/* Plaid / Gingham Washi Tape */
+.memory-tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 72px;
+  height: 22px;
+  transform: translateX(-50%) rotate(var(--tape-rot, -2deg));
+  z-index: 4;
+  opacity: 0.92;
+  border-radius: 1px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+  background-color: #7c2432;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 240, 232, 0.32) 0px,
+      rgba(255, 240, 232, 0.32) 2px,
+      transparent 2px,
+      transparent 9px,
+      rgba(48, 10, 18, 0.36) 9px,
+      rgba(48, 10, 18, 0.36) 13px,
+      transparent 13px,
+      transparent 18px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 240, 232, 0.28) 0px,
+      rgba(255, 240, 232, 0.28) 2px,
+      transparent 2px,
+      transparent 8px,
+      rgba(48, 10, 18, 0.28) 8px,
+      rgba(48, 10, 18, 0.28) 11px
+    );
+}
+
+/* Polaroid Frame */
+.polaroid-card {
+  padding: 15px 15px 14px;
+  cursor: pointer;
+  border: none;
+  text-align: left;
+  display: block;
+}
+
+.polaroid-card:focus-visible {
+  outline: 3px solid #ffe0b2;
+  outline-offset: 4px;
+}
+
+.polaroid-photo-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.25;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #ebe2d8;
+}
+
+.polaroid-photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.polaroid-card:hover .polaroid-photo-box img {
+  transform: scale(1.04);
+}
+
+.polaroid-chin {
+  position: relative;
+  min-height: 48px;
+  padding: 12px 10px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1.5px dotted rgba(188, 152, 128, 0.45);
+}
+
+.polaroid-script {
+  font-family: 'Dancing Script', cursive;
+  font-size: 24px;
+  color: #8c5c47;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.polaroid-caption {
+  margin-top: 3px;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  color: #7c665a;
+  text-align: center;
+  line-height: 1.35;
+}
+
+.polaroid-sticker {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.14));
+}
+
+.polaroid-sticker.is-right {
+  left: auto;
+  right: 4px;
+}
+
+/* Photostrip Frame (3-4 vertical photos) */
+.photostrip-card {
+  padding: 12px 14px 16px;
+  max-width: 310px;
+  margin: 0 auto;
+}
+
+.photostrip-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-bottom: 8px;
+}
+
+.photostrip-ornament {
+  position: absolute;
+  top: 2px;
+  width: 14px;
+  height: 22px;
+  pointer-events: none;
+}
+
+.photostrip-ornament.is-left {
+  left: 14px;
+}
+
+.photostrip-ornament.is-right {
+  right: 14px;
+}
+
+.photostrip-reindeer {
+  width: 44px;
+  height: 42px;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.14));
+}
+
+.photostrip-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.photostrip-slot {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3.25;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #ebe2d8;
+  cursor: pointer;
+  display: block;
+}
+
+.photostrip-slot:focus-visible {
+  outline: 3px solid #c72320;
+  outline-offset: 2px;
+}
+
+.photostrip-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.photostrip-slot:hover img {
+  transform: scale(1.05);
+}
+
+.photostrip-slot-index {
+  position: absolute;
+  right: 7px;
+  bottom: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(45, 7, 17, 0.65);
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.photostrip-slot:hover .photostrip-slot-index,
+.photostrip-slot:focus-visible .photostrip-slot-index {
+  opacity: 1;
+}
+
+.photostrip-footer {
+  margin-top: 10px;
+  text-align: center;
+  font-family: 'Dancing Script', cursive;
+  font-size: 20px;
+  color: #8c5c47;
+}
+
+/* Image Error Fallback Placeholder */
+.photo-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px;
+  text-align: center;
+  background: linear-gradient(145deg, #f3e6dc 0%, #e4cfc2 100%);
+  color: #8c5c47;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+}
+
+.photo-fallback i {
+  font-size: 24px;
+  opacity: 0.7;
+}
+
+.memory-empty {
+  text-align: center;
+  padding: 64px 20px;
+  color: #ffe9dc;
+}
+
+.memory-empty p {
+  font-family: 'Dancing Script', cursive;
+  font-size: 28px;
+  padding-left: 0;
+}
+
+/* =========================================================
+   LIGHTBOX MODAL
+   ========================================================= */
+.memory-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 68px;
+  box-sizing: border-box;
+  background: rgba(20, 4, 9, 0.84);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.memory-lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.lightbox-stage {
+  margin: 0;
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  transform: scale(0.95);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.memory-lightbox.is-open .lightbox-stage {
+  transform: scale(1);
+}
+
+.lightbox-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(255, 250, 245, 0.96);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+  max-width: min(86vw, 960px);
+  max-height: 76vh;
+}
+
+.lightbox-img {
+  display: block;
+  max-width: calc(min(86vw, 960px) - 20px);
+  max-height: calc(76vh - 20px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.lightbox-img[hidden] {
+  display: none;
+}
+
+.lightbox-error {
+  min-width: 240px;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #8c5c47;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+.lightbox-error[hidden] {
+  display: none;
+}
+
+.lightbox-error i {
+  font-size: 32px;
+}
+
+.lightbox-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  max-width: min(84vw, 680px);
+}
+
+.lightbox-caption {
+  font-family: 'Dancing Script', cursive;
+  font-size: 24px;
+  color: #fff8f2;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.lightbox-counter {
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  color: rgba(255, 232, 224, 0.85);
+}
+
+.lightbox-close,
+.lightbox-nav {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: rgba(45, 7, 17, 0.65);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  z-index: 1310;
+}
+
+.lightbox-close {
+  top: 18px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  font-size: 20px;
+}
+
+.lightbox-close .fa-xmark {
+  position: static;
+  top: auto;
+  right: auto;
+  z-index: auto;
+  font-size: 20px;
+  color: inherit;
+}
+
+.lightbox-nav {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  font-size: 18px;
+}
+
+.lightbox-prev {
+  left: 18px;
+}
+
+.lightbox-next {
+  right: 18px;
+}
+
+.lightbox-close:hover,
+.lightbox-close:focus-visible {
+  background: rgba(199, 35, 32, 0.88);
+  transform: scale(1.06);
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.lightbox-nav:hover,
+.lightbox-nav:focus-visible {
+  background: rgba(199, 35, 32, 0.88);
+  transform: translateY(-50%) scale(1.06);
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.lightbox-nav[hidden] {
+  display: none;
+}
+
+/* Responsive Tablet & Mobile */
+@media (max-width: 720px) {
+  .memory-board-inner {
+    padding: 18px 18px 80px;
+  }
+
+  .memory-header {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 10px 12px;
+    margin-bottom: 24px;
+  }
+
+  .memory-title-wrap {
+    order: 3;
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .memory-title {
+    font-size: 27px;
+  }
+
+  .memory-collage {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    max-width: 390px;
+    margin: 0 auto;
+  }
+
+  .memory-col {
+    gap: 30px;
+  }
+
+  .memory-col:nth-child(2) {
+    padding-top: 0;
+  }
+
+  .memory-edge-decor {
+    width: 14px;
+    opacity: 0.16;
+  }
+
+  .memory-lightbox {
+    padding: 64px 16px 24px;
+  }
+
+  .lightbox-frame {
+    max-width: 92vw;
+    max-height: 68vh;
+    padding: 7px;
+  }
+
+  .lightbox-img {
+    max-width: calc(92vw - 14px);
+    max-height: calc(68vh - 14px);
+  }
+
+  .lightbox-nav {
+    top: auto;
+    bottom: 20px;
+    transform: none;
+    width: 44px;
+    height: 44px;
+  }
+
+  .lightbox-nav:hover,
+  .lightbox-nav:focus-visible {
+    transform: scale(1.06);
+  }
+
+  .lightbox-prev {
+    left: calc(50% - 62px);
+  }
+
+  .lightbox-next {
+    right: calc(50% - 62px);
+  }
+
+  .lightbox-meta {
+    margin-bottom: 46px;
+  }
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .memory-board,
+  .memory-frame,
+  .polaroid-photo-box img,
+  .photostrip-slot img,
+  .memory-lightbox,
+  .lightbox-stage,
+  .card-next-btn,
+  .memory-back-btn {
+    transition: none !important;
+  }
+
+  .memory-item-wrap,
+  .memory-board.is-active .memory-item-wrap.is-entered,
+  .memory-item-float {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: rotate(var(--tilt)) !important;
   }
 }
