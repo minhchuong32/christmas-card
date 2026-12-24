@@ -652,6 +652,56 @@ p {
   }
 }
 
+/* Author Badge (Bottom-Left) */
+.author-badge {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 1200;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 14px 5px 5px;
+  border-radius: 999px;
+  background: rgba(65, 6, 22, 0.62);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.author-badge:hover,
+.author-badge:focus-visible {
+  transform: translateY(-2px);
+  background: rgba(95, 12, 34, 0.78);
+  outline: 2px solid rgba(255, 255, 255, 0.85);
+  outline-offset: 2px;
+}
+
+.author-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  display: block;
+  flex-shrink: 0;
+}
+
+.author-handle {
+  font-family: Arial, sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #fffaf5;
+  letter-spacing: 0.2px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
 /* =========================================================
    PHOTO MEMORY BOARD (ALBUM ẢNH KỶ NIỆM GIÁNG SINH)
    ========================================================= */

@@ -26,6 +26,22 @@
     font-size: 16px;
   }
 
+  .author-badge {
+    left: 14px;
+    bottom: max(14px, env(safe-area-inset-bottom, 14px));
+    gap: 7px;
+    padding: 4px 11px 4px 4px;
+  }
+
+  .author-avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .author-handle {
+    font-size: 12.5px;
+  }
+
   .icon .fa-xmark {
     top: max(14px, env(safe-area-inset-top, 14px));
     right: 16px;
