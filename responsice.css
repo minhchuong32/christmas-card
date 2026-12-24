@@ -1,62 +1,166 @@
-@media (max-width: 480px) {
-     
-.cart-page-bottom {
-  z-index: 1;
-  background-position: -22px 80px;
-  position: absolute;
-  top: 50%;
-  left: 0%;
-  transform: translate(-50%, -50%);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 300px;
-  height: 352px;
-  background-color: #f0f0f0;
-  align-content: flex-end;
-  /* flex-wrap: wrap; */
-  flex-direction: column;
+/* Mobile & Tablet Responsive Overrides */
+@media (max-width: 768px) {
+  .wrapper {
+    height: 100vh;
+    height: 100dvh;
   }
-  
-.cart-page-inside {
-    display: none;
-    transform: rotateY(-180deg);
-    border-right: none !important;
-    background-position: 0px 80px;
-  
+
+  .mainSVG {
+    width: min(86vw, 400px);
+    height: min(86vw, 400px);
+    top: 52%;
+  }
+
+  .button {
+    padding: 16px 26px;
+    font-size: 22px;
+    line-height: 22px;
+    margin-top: 46vh;
+  }
+
+  .music-toggle {
+    right: 14px;
+    bottom: max(14px, env(safe-area-inset-bottom, 14px));
+    width: 44px;
+    height: 44px;
+    font-size: 16px;
+  }
+
+  .icon .fa-xmark {
+    top: max(14px, env(safe-area-inset-top, 14px));
+    right: 16px;
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 540px) {
+  :root {
+    --card-width: min(86vw, 320px);
+    --card-height: min(70dvh, 450px);
+  }
+
+  .card {
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(-3deg);
+    animation: cardInMobile 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes cardInMobile {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, -62%) scale(0.94) rotate(-3deg);
+    }
+    100% {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1) rotate(-3deg);
+    }
   }
 
   .card:before {
-    left: -50%;
-}
+    left: 0;
+    border-radius: 6px;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+  }
 
- .cart-page-outside {
-    left: -74px !important;
-}
-  .cart-page-bottom {
-    z-index: 1 !important; 
-    background-position: -22px 80px !important;
-    padding: 8px 6px 10px;
+  .card.is-opened {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  .card-page {
     box-sizing: border-box;
   }
 
+  .cart-page-outside {
+    left: 0 !important;
+    box-sizing: border-box;
+    border-width: 8px;
+  }
+
+  .cart-page-inside {
+    display: none;
+  }
+
+  .card.is-opened .cart-page-front {
+    opacity: 0;
+    pointer-events: none;
+    transform: rotateY(-120deg);
+    transition: transform 0.65s var(--easing), opacity 0.45s ease;
+  }
+
+  .cart-page-bottom {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: none;
+    left: 0;
+    top: 0;
+    z-index: 1 !important;
+    border: 12px solid var(--inside-card-color);
+    background-position: center 60px !important;
+    padding: 14px 12px 14px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
   .cart-page-bottom h4 {
-    margin-top: 6px;
-    margin-bottom: 4px;
-    font-size: 26px;
+    margin-top: 4px;
+    margin-bottom: 6px;
+    font-size: 27px;
+    line-height: 1.2;
   }
 
   .cart-page-bottom p {
-    font-size: 15px;
-    line-height: 1.38;
-    padding: 0 8px;
+    font-size: 16.5px;
+    line-height: 1.48;
+    padding: 0 6px;
+    margin: auto 0;
   }
 
   .card-next-btn {
-    margin-top: 10px;
-    margin-bottom: 4px;
-    padding: 7px 15px;
-    font-size: 13px;
+    margin-top: 14px;
+    margin-bottom: 2px;
+    padding: 9px 18px;
+    font-size: 14px;
+    flex-shrink: 0;
   }
-  
+
+  .password-box {
+    max-width: min(90vw, 330px);
+    padding: 24px 18px 20px;
   }
+
+  .password-box h3 {
+    font-size: 26px;
+  }
+
+  .password-input {
+    font-size: 16px; /* Prevents iOS auto-zoom on input focus */
+  }
+}
+
+/* Smooth touch interactions on mobile devices */
+@media (hover: none) and (pointer: coarse) {
+  .memory-item-wrap:hover .memory-frame {
+    transform: none;
+    box-shadow:
+      0 14px 30px rgba(34, 2, 11, 0.42),
+      0 3px 8px rgba(34, 2, 11, 0.25),
+      inset 0 0 0 1px rgba(186, 152, 128, 0.25);
+  }
+
+  .polaroid-card:active,
+  .photostrip-slot:active {
+    transform: scale(0.985);
+  }
+
+  .photostrip-slot-index {
+    opacity: 0.9;
+  }
+}

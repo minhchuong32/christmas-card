@@ -226,21 +226,21 @@ loop();
 
 //----------tree----------
 // MorphSVGPlugin.convertToPath("polygon");
-      // Khi tài liệu đã sẵn sàng
-      document.addEventListener("DOMContentLoaded", function() {
-        // Sử dụng MorphSVGPlugin để chuyển đổi polygon thành đường path
-        MorphSVGPlugin.convertToPath("polygon");
+// Khi tài liệu đã sẵn sàng
+document.addEventListener("DOMContentLoaded", function () {
+    // Sử dụng MorphSVGPlugin để chuyển đổi polygon thành đường path
+    MorphSVGPlugin.convertToPath("polygon");
 
-        // Tạo hiệu ứng với GSAP sau khi chuyển đổi
-        gsap.from("#polygon", {
-            duration: 2,
-            scale: 0.5,
-            rotation: 360,
-            transformOrigin: "50% 50%",
-            ease: "elastic.out(1, 0.5)"
-        });
+    // Tạo hiệu ứng với GSAP sau khi chuyển đổi
+    gsap.from("#polygon", {
+        duration: 2,
+        scale: 0.5,
+        rotation: 360,
+        transformOrigin: "50% 50%",
+        ease: "elastic.out(1, 0.5)"
     });
-    
+});
+
 var xmlns = "http://www.w3.org/2000/svg",
     xlinkns = "http://www.w3.org/1999/xlink",
     select = function (s) {
@@ -523,7 +523,7 @@ gsap.globalTimeline.timeScale(1.5);
 //         $bgCard.fadeIn();
 //         $icon.fadeIn();
 //     });
-   
+
 //     $(".fa-xmark").on("click", function () {
 //         $card.fadeOut();
 //         $bgCard.fadeOut();
@@ -555,13 +555,13 @@ $(document).ready(function () {
     // Bạn có thể thay thêm ảnh riêng vào thư mục ./images/ và cập nhật src tại đây.
     // =====================================================
     var cardConfigs = {
-        diemhien: {
-            recipientName: "Diễm Hiền",
-            albumTitle: "Kỷ niệm Giáng sinh của Diễm Hiền",
+        dh: {
+            recipientName: "Hiền Ú",
+            albumTitle: "Kỷ niệm Giáng sinh của Hiền Ú",
             photos: ["./images/HIEN.png", "./images/HIEN.jpg", "./images/HIEN.jpeg"],
-            title: "Gửi Diễm Hiền ❤️!",
+            title: "Gửi Hiền Ú của anh ❤️!",
             content:
-                "Chúc Diễm Hiền một mùa Giáng Sinh thật an lành, ấm áp và tràn đầy niềm vui! Mong rằng mọi điều tốt đẹp nhất sẽ luôn đến với bạn trong mùa lễ hội này và năm mới sắp tới. Merry Christmas! 🎄✨",
+                "Chúc Hiền Ú của anh một mùa Giáng Sinh thật an lành, ấm áp và tràn đầy niềm vui! Mong rằng em sẽ luôn cười thật tươi, gặp thật nhiều điều ngọt ngào trong mùa lễ hội này và năm mới sắp tới. Thương em nhiều lắm! Merry Christmas! 🎄✨",
             gallery: [
                 {
                     type: "polaroid",
@@ -638,13 +638,13 @@ $(document).ready(function () {
                 },
             ],
         },
-        thanhsuong: {
-            recipientName: "Thanh Sương",
-            albumTitle: "Kỷ niệm Giáng sinh của Thanh Sương",
+        ts: {
+            recipientName: "Chị Sương Ú",
+            albumTitle: "Kỷ niệm Giáng sinh của Chị Sương Ú",
             photos: ["./images/TSUONG.jpg", "./images/TSUONG.png", "./images/TSUONG.jpeg"],
-            title: "Gửi Thanh Sương ❤️!",
+            title: "Gửi Chị Sương Ú của tôi ❤️!",
             content:
-                "Chúc Thanh Sương một mùa Giáng Sinh thật ngọt ngào, hạnh phúc và ngập tràn tiếng cười! Hy vọng bạn sẽ có những khoảnh khắc thật đáng nhớ bên người thân yêu và luôn rạng rỡ mỗi ngày. Merry Christmas! 🎄✨",
+                "Chúc Chị Sương Ú của tôi một mùa Giáng Sinh thật an lành, ấm áp và ngập tràn tiếng cười! Mong chị luôn cố gắng, mạnh mẽ hơn mỗi ngày, vượt qua mọi thử thách và luôn giữ nụ cười rạng rỡ nhất bên những người thân yêu. Merry Christmas! 🎄✨",
             gallery: [
                 {
                     type: "polaroid",
@@ -1047,10 +1047,11 @@ $(document).ready(function () {
         var defaultStickers = ["gingerbread", "holly", "star"];
 
         currentGallery.forEach(function (entry, entryIdx) {
-            var tilt =
+            var baseTilt =
                 typeof entry.tilt === "number"
                     ? entry.tilt
                     : defaultTilts[entryIdx % defaultTilts.length];
+            var tilt = window.innerWidth <= 540 ? +(baseTilt * 0.55).toFixed(2) : baseTilt;
             var wrap = document.createElement("div");
             wrap.className = "memory-item-wrap";
             wrap.setAttribute("role", "listitem");
@@ -1221,7 +1222,7 @@ $(document).ready(function () {
         $memoryPhotoCount.textContent = lightboxItems.length + " ảnh";
     }
 
-    // Gentle snow / golden dust particles inside Memory Board
+    // Hiệu ứng tuyết rơi Giáng sinh trong Photo Memory Board
     var memorySnowRaf = null;
     var memoryParticles = [];
     var memoryCanvas = document.getElementById("memorySnowCanvas");
@@ -1233,22 +1234,58 @@ $(document).ready(function () {
         memoryCanvas.height = window.innerHeight;
     }
 
+    function createMemoryFlake(randomY) {
+        var isCrystal = Math.random() < 0.18;
+        var speedScale = prefersReducedMotion ? 0.45 : 1;
+        return {
+            x: Math.random() * memoryCanvas.width,
+            y: randomY ? Math.random() * memoryCanvas.height : -(Math.random() * 24 + 6),
+            r: isCrystal ? Math.random() * 3.5 + 3.5 : Math.random() * 3.0 + 1.2,
+            speedY: (isCrystal ? Math.random() * 0.9 + 0.55 : Math.random() * 1.45 + 0.55) * speedScale,
+            driftX: (Math.random() - 0.5) * 0.45 * speedScale,
+            swayAmp: (Math.random() * 0.75 + 0.25) * speedScale,
+            swayAngle: Math.random() * Math.PI * 2,
+            swaySpeed: (Math.random() * 0.02 + 0.008) * speedScale,
+            spin: Math.random() * Math.PI * 2,
+            spinSpeed: (Math.random() - 0.5) * 0.025 * speedScale,
+            alpha: isCrystal ? Math.random() * 0.35 + 0.55 : Math.random() * 0.45 + 0.45,
+            isCrystal: isCrystal,
+        };
+    }
+
     function initMemoryParticles() {
         if (!memoryCanvas) return;
         resizeMemoryCanvas();
         memoryParticles = [];
-        var count = Math.min(70, Math.max(30, Math.floor(window.innerWidth / 22)));
+        var isMobile = window.innerWidth <= 640;
+        var baseCount = isMobile
+            ? Math.min(75, Math.max(50, Math.floor(window.innerWidth / 6)))
+            : Math.min(180, Math.max(100, Math.floor(window.innerWidth / 8)));
+        var count = prefersReducedMotion ? Math.round(baseCount * 0.6) : baseCount;
         for (var p = 0; p < count; p++) {
-            memoryParticles.push({
-                x: Math.random() * memoryCanvas.width,
-                y: Math.random() * memoryCanvas.height,
-                r: Math.random() * 2 + 0.7,
-                speedY: Math.random() * 0.45 + 0.18,
-                speedX: (Math.random() - 0.5) * 0.25,
-                alpha: Math.random() * 0.5 + 0.25,
-                warm: Math.random() > 0.65,
-            });
+            memoryParticles.push(createMemoryFlake(true));
         }
+    }
+
+    function drawSnowflakeCrystal(ctx, x, y, r, angle, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.strokeStyle = "rgba(255, 255, 255, " + alpha + ")";
+        ctx.lineWidth = 1.2;
+        ctx.lineCap = "round";
+        for (var arm = 0; arm < 6; arm++) {
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(0, -r);
+            ctx.moveTo(0, -r * 0.6);
+            ctx.lineTo(r * 0.28, -r * 0.82);
+            ctx.moveTo(0, -r * 0.6);
+            ctx.lineTo(-r * 0.28, -r * 0.82);
+            ctx.stroke();
+            ctx.rotate(Math.PI / 3);
+        }
+        ctx.restore();
     }
 
     function renderMemoryParticles() {
@@ -1256,27 +1293,34 @@ $(document).ready(function () {
         memoryCtx.clearRect(0, 0, memoryCanvas.width, memoryCanvas.height);
         for (var p = 0; p < memoryParticles.length; p++) {
             var pt = memoryParticles[p];
+            pt.swayAngle += pt.swaySpeed;
+            pt.spin += pt.spinSpeed;
             pt.y += pt.speedY;
-            pt.x += pt.speedX;
-            if (pt.y > memoryCanvas.height + 5) {
-                pt.y = -5;
-                pt.x = Math.random() * memoryCanvas.width;
-            }
-            if (pt.x < -5) pt.x = memoryCanvas.width + 5;
-            if (pt.x > memoryCanvas.width + 5) pt.x = -5;
+            pt.x += pt.driftX + Math.sin(pt.swayAngle) * pt.swayAmp;
 
-            memoryCtx.beginPath();
-            memoryCtx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
-            memoryCtx.fillStyle = pt.warm
-                ? "rgba(255, 224, 178, " + pt.alpha + ")"
-                : "rgba(255, 255, 255, " + pt.alpha + ")";
-            memoryCtx.fill();
+            if (pt.y > memoryCanvas.height + 12) {
+                memoryParticles[p] = createMemoryFlake(false);
+                continue;
+            }
+            if (pt.x < -12) pt.x = memoryCanvas.width + 12;
+            if (pt.x > memoryCanvas.width + 12) pt.x = -12;
+
+            if (pt.isCrystal) {
+                drawSnowflakeCrystal(memoryCtx, pt.x, pt.y, pt.r, pt.spin, pt.alpha);
+            } else {
+                memoryCtx.beginPath();
+                memoryCtx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+                memoryCtx.fillStyle = "rgba(255, 255, 255, " + pt.alpha + ")";
+                memoryCtx.fill();
+            }
         }
         memorySnowRaf = window.requestAnimationFrame(renderMemoryParticles);
     }
 
     function startMemorySnow() {
-        if (prefersReducedMotion || !memoryCtx || memorySnowRaf) return;
+        if (!memoryCtx || !memoryCanvas) return;
+        memoryCanvas.classList.add("is-active");
+        if (memorySnowRaf) return;
         initMemoryParticles();
         renderMemoryParticles();
     }
@@ -1285,6 +1329,9 @@ $(document).ready(function () {
         if (memorySnowRaf) {
             window.cancelAnimationFrame(memorySnowRaf);
             memorySnowRaf = null;
+        }
+        if (memoryCanvas) {
+            memoryCanvas.classList.remove("is-active");
         }
         if (memoryCtx && memoryCanvas) {
             memoryCtx.clearRect(0, 0, memoryCanvas.width, memoryCanvas.height);
