@@ -657,20 +657,24 @@ p {
   position: fixed;
   left: 20px;
   bottom: 20px;
-  z-index: 1200;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 1250;
   display: inline-flex;
   align-items: center;
   gap: 9px;
   padding: 5px 14px 5px 5px;
   border-radius: 999px;
-  background: rgba(65, 6, 22, 0.62);
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  background: rgba(65, 6, 22, 0.72);
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
   text-decoration: none;
   cursor: pointer;
   user-select: none;
+  white-space: nowrap;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
   transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
